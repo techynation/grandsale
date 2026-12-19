@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071411">
+  <title>GrandSale · Token Sale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/layout.css">
+  <link rel="stylesheet" href="./assets/css/components.css">
+  <link rel="stylesheet" href="./assets/css/responsive.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/web3@1.10.4/dist/web3.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">G</span><span><b>GrandSale</b><small>Token distribution</small></span></a>
+    <div class="network-pill"><i></i><span id="sidebar-network">Checking wallet network…</span></div>
+    <nav class="side-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="user"><span>◈</span> Buy tokens</button>
+      <button class="nav-link" data-view="overview"><span>▥</span> Overview</button>
+      <button class="nav-link admin-nav hidden" data-view="admin"><span>⌘</span> Admin</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="help-note"><b>Need help?</b><span>Connect your wallet to view balances and purchase options.</span></div>
+      <span class="muted tiny">GrandSale · Polygon Amoy</span>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">WELCOME TO GRANDSALE</div><h1 id="page-title">Buy tokens</h1></div>
+      <div class="top-actions"><span class="chain-chip" id="chain-chip"><i></i><span id="connected-chain">Polygon Amoy</span><small id="connected-chain-id">Chain ID 80002</small></span><button id="add-amoy-network" class="button button-outline" title="Add Polygon Amoy to your wallet if it is not already available.">Add Amoy</button><button id="switch-chain" class="button button-outline hidden" title="Switch your wallet to the Polygon Amoy network used by this sale.">Switch to Amoy</button><button id="change-wallet" class="button button-outline hidden" title="Open your wallet account selector and choose another connected account.">Switch account</button><button id="disconnect-wallet" class="button button-outline hidden" title="Disconnect this wallet from the dApp without changing wallet permissions.">Disconnect</button><button id="wallet-button" class="button button-primary" title="Press and hold for 2 seconds to copy the connected wallet address">Connect wallet</button></div>
+    </header>
+    <div id="notice" class="notice hidden" role="status"></div>
+
+    <section id="view-user" class="view">
+      <div class="hero-strip">
+        <div><div class="eyebrow light">OFFICIAL TOKEN SALE</div><h2>Purchase <em>TEST tokens.</em></h2><p>Choose a payment method, enter an amount, and review your purchase before confirming.</p><div class="hero-meta"><span><i class="dot-green"></i> Secure wallet transactions</span><span>Polygon Amoy network</span></div></div>
+        <div class="hero-orbit"><div class="orbit-ring"></div><div class="coin">T</div><span class="orbit-label">TEST TOKEN</span></div>
+      </div>
+      <div class="content-grid purchase-grid">
+        <article class="panel purchase-panel">
+          <div class="panel-heading"><div><div class="eyebrow">PARTICIPATE</div><h3>Buy TEST tokens</h3></div><span id="sale-status" class="status-pill">Checking sale…</span></div>
+          <div id="wallet-prompt" class="wallet-prompt"><div class="wallet-icon">◇</div><div><b>Connect your wallet to continue</b><span>Your wallet stays in your control. We never ask for your seed phrase.</span></div><button class="button button-outline" id="connect-inline">Connect</button></div>
+          <div id="purchase-form" class="hidden">
+            <div class="field-row"><label for="payment-token">Payment method <span class="info-tip" tabindex="0" role="button" aria-label="Choose which supported token you want to use for this purchase." data-tip="Choose one of the payment methods accepted by this sale. Your wallet balance is checked on Polygon Amoy.">?</span></label><span class="field-hint">Choose how you want to pay</span></div>
+            <div class="select-wrap"><select id="payment-token"><option>Loading payment methods…</option></select></div>
+            
+            <div class="field-row amount-label"><label for="pay-amount">Amount to pay <span class="info-tip" tabindex="0" role="button" aria-label="Enter the amount you want to spend." data-tip="Enter how much of the selected payment token you want to spend. The balance shown is from your connected wallet on Polygon Amoy.">?</span></label><button id="payment-balance" class="field-hint balance-button" type="button" title="Select your available balance to fill the maximum spendable amount.">Balance: —</button></div>
+            <div class="amount-input"><input id="pay-amount" inputmode="decimal" placeholder="0.00" autocomplete="off"><span id="pay-symbol">POL</span><button id="max-button" type="button" title="Fill the maximum spendable balance for the selected payment token.">MAX</button></div>
+            <div class="balance-actions" aria-label="Choose a percentage of your available balance"><button type="button" data-percent="0" title="Use none of your available balance">0%</button><button type="button" data-percent="25" title="Use 25% of your available balance">25%</button><button type="button" data-percent="50" title="Use half of your available balance">50%</button><button type="button" data-percent="100" title="Use the maximum spendable balance">100%</button><span class="info-tip" tabindex="0" role="button" aria-label="These shortcuts fill the payment amount using a percentage of your available balance." data-tip="These shortcuts and the slider use your available balance for the selected payment token. A small POL reserve is kept when using MAX so you can pay network fees.">?</span></div>
+            <input id="amount-slider" class="range" type="range" min="0" max="1000" step="1" value="0">
+            <div class="range-labels"><span>0%</span><span id="slider-max-label">100% of available balance</span></div>
+            <div class="field-row amount-label"><label for="receive-amount">Estimated tokens to receive <span class="info-tip" tabindex="0" role="button" aria-label="This is an estimate based on the current sale rate." data-tip="You can enter either the payment amount or the amount of TEST tokens you want. The other amount is calculated automatically. The final amount is confirmed by the sale contract.">?</span></label><span class="field-hint" id="receive-symbol">TEST</span></div>
+            <div class="amount-input"><input id="receive-amount" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
+            <div class="estimate-box"><div><span>Estimated sale tokens</span><b id="estimated-output">— TEST</b></div><div class="estimate-arrow">↗</div></div><p id="reward-estimate" class="fine-print">Any configured reward is subject to the contract eligibility rules.</p>
+            <div class="sale-balance-row"><span>TEST balance <span class="info-tip" tabindex="0" role="button" aria-label="Your current TEST token balance." data-tip="This is the TEST token balance held by your connected wallet on Polygon Amoy. It is separate from the tokens available in the sale contract.">?</span></span><b id="sale-wallet-balance">Connect wallet</b><button id="add-sale-token" type="button" class="button button-ghost button-small">Add to wallet</button></div>
+            <div id="allowance-row" class="approval-panel hidden">
+              <div class="approval-heading"><div><b>Reusable token approval</b><span class="info-tip" tabindex="0" role="button" aria-label="Token approval explanation." data-tip="ERC-20 approval is separate from your purchase amount. Set an allowance here for future purchases. Native POL never needs approval.">?</span><p id="approval-status" class="fine-print">Set how much of this payment token the sale contract may spend.</p></div></div>
+              <label class="approval-label" for="approval-amount">Approval amount <span id="approval-symbol"></span></label>
+              <div class="amount-input approval-input"><input id="approval-amount" inputmode="decimal" autocomplete="off" placeholder="Enter approval amount"><button id="approval-max" type="button" aria-label="Set maximum token allowance">MAX</button></div>
+              <button id="approve-button" class="button button-outline button-small approval-submit" type="button">Approve allowance</button>
+            </div>
+            <button id="buy-button" class="button button-primary button-wide" disabled>Enter an amount</button>
+            <p class="fine-print">Your final purchase amount will be shown in your wallet before you confirm. Network fees apply.</p>
+          </div>
+        </article>
+        <aside class="panel summary-panel">
+          <div class="eyebrow">SALE INFORMATION</div><h3>Sale details</h3>
+          <div class="metric"><span>Sale address</span><b id="contract-short" title="Double-click or press and hold for 2 seconds to copy">Loading…</b></div>
+          <div class="metric"><span>Token address</span><b id="token-short" title="Double-click or press and hold for 2 seconds to copy">Loading…</b></div>
+          <div class="metric"><span>Tokens available</span><b id="inventory">— TEST</b></div>
+          <div class="metric"><span>Sale status</span><b id="sale-state">—</b></div>
+          <a class="text-link" id="contract-link" target="_blank" rel="noopener">View contract on Polygonscan ↗</a>
+          <div class="divider"></div><div class="security-row"><span class="shield">✓</span><span><b>Transactions are on-chain</b><small>Verify contract activity independently on the block explorer.</small></span></div>
+        </aside>
+      </div>
+      <section class="panel wallet-balances-panel" aria-labelledby="wallet-balances-title">
+        <div class="panel-heading"><div><div class="eyebrow">YOUR WALLET</div><h3 id="wallet-balances-title">Wallet balances</h3><p class="panel-subtitle">Assets held by your connected wallet on Polygon Amoy.</p></div><label class="zero-balance-toggle" for="show-zero-balances"><input id="show-zero-balances" type="checkbox"><span>Show zero balances</span></label></div>
+        <div id="payment-balance-list" class="payment-balance-list" aria-live="polite">Connect your wallet to view available balances.</div>
+      </section>
+      <section class="panel activity-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR WALLET</div><h3>Transfer sale tokens</h3></div></div><div class="transfer-grid"><label for="send-recipient">Recipient wallet address <span class="info-tip" tabindex="0" role="button" aria-label="Recipient address help." data-tip="Enter the wallet address that should receive your TEST tokens. Double-check the address before sending; transfers cannot normally be reversed.">?</span><input id="send-recipient" class="text-input" placeholder="0x…" autocomplete="off"></label><label for="send-amount">Amount to send <span class="info-tip" tabindex="0" role="button" aria-label="Transfer amount help." data-tip="Enter the amount of TEST tokens to transfer from your connected wallet.">?</span><input id="send-amount" class="text-input" inputmode="decimal" placeholder="0.00"></label><button id="send-tokens" class="button button-outline">Send tokens</button></div></section>
+      <section class="panel activity-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR WALLET</div><h3>Recent activity</h3></div><button id="refresh-activity" class="button button-ghost button-small">Refresh ↻</button></div><div id="user-activity" class="activity-list"><div class="empty-state">Your purchases, approvals and transfers will appear here.</div></div></section>
+    </section>
+
+    <section id="view-overview" class="view hidden">
+      <div class="section-intro"><div><div class="eyebrow">SALE ACTIVITY</div><h2>Sale overview</h2><p>Explore purchases, token distribution, and recent activity. No wallet connection is needed.</p></div><span class="live-label"><i></i> Live on Polygon Amoy</span></div>
+      <div class="stats-grid"><article class="stat-card"><span>Confirmed purchases</span><b id="total-purchases">—</b><small>Completed purchases</small></article><article class="stat-card"><span>Tokens distributed</span><b id="total-distributed">—</b><small>Distributed to buyers</small></article><article class="stat-card"><span>Unique buyers</span><b id="unique-buyers">—</b><small>Distinct wallet addresses</small></article><article class="stat-card"><span>Current inventory</span><b id="overview-inventory">—</b><small>Live contract token balance</small></article></div>
+      <article class="panel token-check-panel"><div class="eyebrow">PAYMENT TOKEN DETAILS</div><h3>Check an accepted payment method</h3><p class="panel-subtitle">Inspect the live on-chain status, rate, reward and amount raised for a payment token.</p><div class="token-check-controls"><select id="payment-token-check" class="text-input" aria-label="Select payment token"><option value="">Select payment token</option></select><button id="check-payment-token" class="button button-outline">Check token</button></div><div id="payment-token-info" class="token-check-result" aria-live="polite">Select a payment token to view its current contract settings.</div></article>
+      <div class="content-grid analytics-grid"><article class="panel"><div class="panel-heading"><div><div class="eyebrow">DISTRIBUTION</div><h3>Purchases over time</h3></div></div><div class="chart-wrap"><canvas id="sales-chart"></canvas></div></article><article class="panel"><div class="panel-heading"><div><div class="eyebrow">PAYMENT METHODS</div><h3>How buyers paid</h3></div></div><div id="payment-usage" class="usage-list"><div class="empty-state">Loading indexed transactions…</div></div></article></div>
+      <div class="content-grid analytics-grid"><article class="panel"><div class="panel-heading"><div><div class="eyebrow">LEADERBOARD</div><h3>Top buyers</h3></div></div><div id="top-buyers" class="table-list"><div class="empty-state">Loading buyers…</div></div></article><article class="panel"><div class="panel-heading"><div><div class="eyebrow">ACTIVITY</div><h3>Recent activity</h3></div><button id="refresh-analytics" class="button button-ghost button-small">Refresh ↻</button></div><div id="public-activity" class="activity-list"><div class="empty-state">Loading recent activity…</div></div></article></div>
+    </section>
+
+    <section id="view-admin" class="view hidden">
+      <div class="section-intro"><div><div class="eyebrow">OWNER CONTROLS</div><h2>Manage the sale</h2><p>Changes are submitted securely through your connected owner wallet.</p></div><span class="owner-label">OWNER ACCESS VERIFIED</span></div>
+      <div class="admin-status panel"><div><span class="eyebrow">SALE CONTROL</span><b id="admin-paused">Loading…</b></div><div class="inline-actions"><button id="pause-button" class="button button-outline">Pause sale</button><button id="unpause-button" class="button button-primary">Resume sale</button></div></div>
+      <div class="content-grid admin-grid">
+        <article class="panel"><div class="eyebrow">PAYMENT METHODS</div><h3>Manage payment tokens</h3><div id="admin-payment-list" class="admin-list"></div><label for="remove-payment-token">Remove accepted payment token</label><select id="remove-payment-token" class="text-input"></select><button id="remove-payment" class="button button-outline button-wide">Remove selected token</button><div class="divider"></div><label for="new-payment">Add payment token address <span class="info-tip" tabindex="0" role="button" aria-label="Add payment token help." data-tip="Paste the contract address of the token you want buyers to use. Make sure it belongs to Polygon Amoy and is the correct token before adding it.">?</span></label><input id="new-payment" class="text-input" placeholder="0x…"><button id="add-payment" class="button button-primary button-wide">Add payment token</button><p class="fine-print">The new payment token will appear after the transaction is confirmed and the list refreshes.</p></article>
+        <article class="panel"><div class="eyebrow">EXCHANGE RATE</div><h3>Set token rate</h3><label for="rate-token">Payment token</label><select id="rate-token" class="text-input"></select><label for="rate-value">Sale tokens received per 1 payment token <span class="info-tip" tabindex="0" role="button" aria-label="Exchange rate help." data-tip="Enter the number of sale tokens a buyer receives for one whole payment token. For example, 500 means 1 payment token buys 500 sale tokens.">?</span></label><input id="rate-value" class="text-input" inputmode="decimal" placeholder="e.g. 500"><div id="rate-current" class="field-hint">Choose a payment token to view its current rate.</div><div class="inline-actions"><button id="set-rate" class="button button-primary">Update rate</button><button id="remove-rate" class="button button-outline">Remove rate</button></div><p class="fine-print">Set how many sale tokens buyers receive for each whole payment token.</p></article>
+        <article class="panel"><div class="eyebrow">REWARD SETTINGS</div><h3>Reward eligibility</h3><label for="min-buy">Minimum purchase for a reward (<span id="sale-symbol-label">sale token</span>) <span class="info-tip" tabindex="0" role="button" aria-label="Minimum reward threshold help." data-tip="This threshold is denominated in sale tokens received before reward. The reward percentage is configured separately for each payment token. It does not prevent smaller purchases.">?</span></label><input id="min-buy" class="text-input" inputmode="decimal" placeholder="e.g. 100"><div id="min-buy-hint" class="field-hint"></div><div class="inline-actions"><button id="set-min-buy" class="button button-primary">Set minimum</button><button id="remove-min-buy" class="button button-outline">Remove</button></div><div class="divider"></div><label for="reward-token">Reward payment token</label><select id="reward-token" class="text-input"></select><label for="reward-value">Reward percentage (1–100) <span class="info-tip" tabindex="0" role="button" aria-label="Reward percentage help." data-tip="Enter the percentage reward for purchases made with the selected payment token. The contract decides whether a purchase meets the minimum reward conditions.">?</span></label><div id="reward-current" class="field-hint">Choose a payment token to view its reward.</div><input id="reward-value" class="text-input" type="number" min="1" max="100"><div class="inline-actions"><button id="set-reward" class="button button-primary">Set reward</button><button id="remove-reward" class="button button-outline">Remove</button></div><p class="fine-print">The minimum is measured in sale tokens purchased (not payment tokens). The configured percentage is associated with the selected payment token and is applied to the eligible sale-token purchase amount.</p></article>
+        <article class="panel"><div class="eyebrow">TREASURY</div><h3>Withdraw tokens</h3><label for="withdraw-token">Asset to withdraw <span class="info-tip" tabindex="0" role="button" aria-label="Treasury asset help." data-tip="Choose an asset currently held by the sale contract. This list shows assets with a positive contract balance.">?</span></label><select id="withdraw-token" class="text-input"></select><label for="withdraw-amount">Amount to withdraw <span class="info-tip" tabindex="0" role="button" aria-label="Withdrawal amount help." data-tip="Enter the amount of the selected asset to send from the sale contract to the owner wallet.">?</span></label><input id="withdraw-amount" class="text-input" inputmode="decimal" placeholder="e.g. 10"><button id="withdraw-button" class="button button-primary button-wide">Withdraw</button><p class="fine-print">Check the selected asset and amount carefully. Confirm the withdrawal in your wallet.</p></article>
+      </div>
+      <section class="panel activity-panel"><div class="panel-heading"><div><div class="eyebrow">RECENT CHANGES</div><h3>Sale activity</h3></div><button id="refresh-admin-events" class="button button-ghost button-small">Refresh ↻</button></div><div id="admin-events" class="activity-list"></div></section>
+    </section>
+    <footer class="footer"><span>GrandSale · Polygon Amoy</span><span>Review transaction details carefully before confirming in your wallet.</span></footer>
+  </main>
+</div>
+<div id="preview-modal" class="preview-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="preview-title" aria-describedby="preview-message" aria-hidden="true">
+  <section class="preview-modal-panel"><div class="eyebrow">TRANSACTION REVIEW</div><h2 id="preview-title">Review transaction</h2><p id="preview-message"></p><div id="preview-details" class="preview-details"></div><div class="preview-actions"><button id="preview-cancel" type="button" class="button button-danger">Cancel</button><button id="preview-confirm" type="button" class="button button-success">Continue</button></div></section>
+</div>
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+<script type="module" src="./assets/js/app.js"></script>
+</body></html>
